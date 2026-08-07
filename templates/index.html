@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concrete Compressive Strength Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Concrete Compressive Strength Predictor</h1>
+      <p class="sub">A machine learning demo for civil engineering students &middot; Gradient Boosting &middot; R&sup2; = {{ "%.2f"|format(metrics.r2) }} &middot; {{ metrics.samples }} samples</p>
+    </header>
+
+    <form id="pred-form">
+      <div class="grid">
+        <label>Cement (kg/m&sup3;)
+          <input type="number" step="any" name="cement" value="270" required />
+        </label>
+        <label>Blast Furnace Slag (kg/m&sup3;)
+          <input type="number" step="any" name="slag" value="73" required />
+        </label>
+        <label>Fly Ash (kg/m&sup3;)
+          <input type="number" step="any" name="ash" value="54" required />
+        </label>
+        <label>Water (kg/m&sup3;)
+          <input type="number" step="any" name="water" value="162" required />
+        </label>
+        <label>Superplasticizer (kg/m&sup3;)
+          <input type="number" step="any" name="superplasticizer" value="6" required />
+        </label>
+        <label>Coarse Aggregate (kg/m&sup3;)
+          <input type="number" step="any" name="coarse_agg" value="1050" required />
+        </label>
+        <label>Fine Aggregate (kg/m&sup3;)
+          <input type="number" step="any" name="fine_agg" value="780" required />
+        </label>
+        <label>Age (days)
+          <input type="number" step="any" name="age" value="28" required />
+        </label>
+      </div>
+
+      <button type="submit">Predict Strength</button>
+      <a class="insights-link" href="/insights">View model insights &amp; visualizations &rarr;</a>
+    </form>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

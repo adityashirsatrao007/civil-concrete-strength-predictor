@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model Insights &mdash; Concrete Strength</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <style>
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 24px 0; }
+    .card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 16px; text-align: center; }
+    .card .num { font-size: 24px; font-weight: 800; color: #4dd0a7; }
+    .card .lbl { font-size: 12px; opacity: 0.8; margin-top: 4px; }
+    .plots { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 8px; }
+    img { width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); }
+    .back { display: inline-block; margin-top: 20px; color: #4dd0a7; text-decoration: none; font-size: 14px; }
+    .how { font-size: 14px; line-height: 1.6; opacity: 0.92; margin-top: 24px; }
+    .how ul { padding-left: 20px; margin-top: 8px; }
+    @media (min-width: 800px) { .plots { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Model Insights</h1>
+      <p class="sub">How the machine learning model was trained and evaluated</p>
+    </header>
+
+    <section class="cards">
+      <div class="card"><div class="num">{{ metrics.model }}</div><div class="lbl">Algorithm</div></div>
+      <div class="card"><div class="num">{{ "%.2f"|format(metrics.r2) }}</div><div class="lbl">R&sup2; score</div></div>
+      <div class="card"><div class="num">{{ "%.2f"|format(metrics.mae) }}</div><div class="lbl">MAE (MPa)</div></div>
+      <div class="card"><div class="num">{{ "%.2f"|format(metrics.rmse) }}</div><div class="lbl">RMSE (MPa)</div></div>
+      <div class="card"><div class="num">{{ metrics.samples }}</div><div class="lbl">Samples</div></div>
+    </section>
+
+    <section class="plots">
+      <figure><img src="{{ url_for('static', filename='scatter.png') }}" alt="Predicted vs actual" /></figure>
+      <figure><img src="{{ url_for('static', filename='importance.png') }}" alt="Feature importances" /></figure>
+    </section>
+
+    <section class="how">
+      <strong>How it works</strong>
+      <ul>
+        <li>We compared three models: Ridge regression, Random Forest, and Gradient Boosting.</li>
+        <li>Features (cement, slag, ash, water, superplasticizer, aggregate, age) were standardised with StandardScaler.</li>
+        <li>The data was split 80% train / 20% test, and the best model was kept based on test R&sup2;.</li>
+        <li><em>Gradient Boosting</em> won with an R&sup2; of {{ "%.3f"|format(metrics.r2) }}.</li>
+        <li>The scatter plot shows predicted vs. actual strength &mdash; points hugging the diagonal are accurate.</li>
+        <li>The importance plot shows which inputs matter most (age and cement input are the strongest drivers).</li>
+      </ul>
+      <a class="back" href="/">&larr; Back to predictor</a>
+    </section>
+  </div>
+</body>
+</html>
