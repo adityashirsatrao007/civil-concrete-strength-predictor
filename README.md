@@ -923,6 +923,8 @@ For teaching, feel free to fork this README into your own notes — that's what 
 
 **https://adityashirsatrao007.github.io/concrete-strength-predictor-demo/**
 
+![QR code to the live demo](static/demo-qr.png) <!-- students can scan this in class -->
+
 How this one works is a fun talking point: the trained model was **exported to a 175 KB JSON file** and the prediction logic was **re-written in plain JavaScript** — so the entire ML model runs **100% in the visitor's browser**. No server, no install, works forever, and family/students can't break it.
 
 - App source lives in the **`web/`** folder of this repo.
