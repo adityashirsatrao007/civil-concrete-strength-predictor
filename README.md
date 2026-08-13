@@ -6,6 +6,8 @@
 
 > **🎓 Teacher / presenter?** Go straight to the [**30-minute demo guide**](#teachers-30-minute-demo-guide-start-here) — a complete word-for-word script, checklist and Q&A that walks you (and your students) through this whole README in half an hour.
 
+> **Want to see it live without installing anything?** The presenter can generate a free public link in under a minute — see [Section 15: Deploy it online](#15-deploy-it-online-share-your-demo-with-anyone).
+
 | | |
 | --- | --- |
 | **Goal** | Predict concrete compressive strength (MPa) from 8 mix inputs using Machine Learning |
@@ -65,6 +67,8 @@
 - [12. Limitations — be honest about it (very important)](#12-limitations-when-to-not-trust-the-model)
 - [13. Try it yourself: challenges to learn faster](#13-try-it-yourself-challenges-to-learn-faster)
 - [14. Credits, dataset citation & license](#14-credits-dataset-citation-and-license)
+- [15. Deploy it online — share your demo with anyone](#15-deploy-it-online-share-your-demo-with-anyone)
+- [16. Where everything comes from (dataset and model provenance)](#16-where-everything-comes-from-dataset-and-model-provenance)
 
 ---
 
@@ -740,8 +744,11 @@ Then open **http://localhost:5000** in your browser. Type a mix, click **Predict
 civil-concrete-strength-predictor/
 │
 ├── app.py                    # Flask web server — loads model, serves the site, /predict API
+├── streamlit_app.py          # Same demo as a Streamlit app (used for free cloud deploy)
 ├── train_model.py            # The whole ML pipeline: load → split → scale → train → save
-├── requirements.txt          # Python libraries needed
+├── share_live.sh             # Start app + instant public URL (Cloudflare quick tunnel)
+├── requirements.txt          # Python libraries needed (Flask version)
+├── requirements_streamlit.txt# Libraries needed for the Streamlit cloud version
 ├── README.md                 # You are here (yes, this is a course)
 │
 ├── data/
@@ -760,9 +767,15 @@ civil-concrete-strength-predictor/
 │   ├── scatter.png           # Predicted vs actual plot (generated)
 │   └── importance.png        # Feature importance plot (generated)
 │
-└── templates/
-    ├── index.html            # The prediction page (form)
-    └── insights.html         # Metrics + plots page
+├── templates/
+│   ├── index.html            # The prediction page (form)
+│   └── insights.html         # Metrics + plots page
+│
+└── hf_space/                 # Gradio version, ready for Hugging Face Spaces
+    ├── app.py                # The Gradio demo app
+    ├── requirements.txt      # Gradio's own requirements
+    ├── README.md             # The Space card
+    └── deploy.sh             # Automated Space creation + push (see Section 15)
 ```
 
 [Back to top ^](#table-of-contents)
@@ -883,6 +896,118 @@ Being honest makes any demo *stronger*, not weaker. Memorise these points — a 
 **License:** This repository is under an **All Rights Reserved** license — see [`LICENSE`](LICENSE). The original UCI dataset carries its own permissive UCI license (see the [dataset page](https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength)).
 
 For teaching, feel free to fork this README into your own notes — that's what it's for. For using or redistributing the code itself, respect the LICENSE.
+
+---
+
+# 15. Deploy it online — share your demo with anyone
+
+"Putting it online" is the last step of the ML pipeline. Three free ways to do it — pick one.
+
+| Option | Effort | Stays online | Best for |
+|---|---|---|---|
+| **A. Instant live link** (Cloudflare quick tunnel) | ~1 minute, no account | Only while your PC is on | Class demo tomorrow |
+| **B. Permanent free app** (Streamlit Community Cloud) | ~3 minutes, free GitHub account | Yes, forever | Sharing after the class |
+| **C. Hugging Face Spaces** (Gradio) | ~2 minutes, needs PRO (2026) | Yes | Only if you have HF PRO |
+
+## Option A — Instant live link (no account, ~1 minute)
+
+A **Cloudflare quick tunnel** gives you a random public URL that points to the app running on YOUR computer. No signup, no upload — but the link dies the moment you close the terminal.
+
+```bash
+# one-time: install cloudflared
+# Windows:  winget install cloudflare.cloudflared
+# macOS:    brew install cloudflared
+# Linux:    snap install cloudflared
+
+# then, every time you want a live link:
+bash share_live.sh
+```
+
+You'll see the app start (`Running on http://127.0.0.1:5000`) and then a line like:
+
+```
+https://some-random-words.trycloudflare.com   ← share THIS
+```
+
+Anyone on the internet can open that link and use the predictor. Keep the terminal open for the whole class.
+
+## Option B — Permanent free app (Streamlit Community Cloud, ~3 minutes)
+
+This gives you a **long-lived public URL** hosted for free. Everything needed is already in this repo — you just point the cloud at it.
+
+1. Make sure this repo is on your GitHub account (it already is).
+2. Go to **https://share.streamlit.io** and click **Sign in** → sign in *with GitHub* (it may ask you to grant access once).
+3. Click **New app** → fill in:
+   - **Repository:** `adityashirsatrao007/civil-concrete-strength-predictor`
+   - **Branch:** `main`
+   - **Main file path:** `streamlit_app.py`
+4. Click **Deploy**. After ~2 minutes you get a permanent URL like `https://<yourname>-civil-concrete-strength-predictor.streamlit.app`.
+
+Notes:
+- `streamlit_app.py` and `requirements_streamlit.txt` are already written and tested in this repo — no extra setup.
+- Streamlit's free tier works for teaching demos (apps sleep after inactivity and wake up on the next visit).
+- Deploy the **Streamlit** version (Option B) OR the **Flask** one (Option A) — they both use the same `model/` files.
+
+## Option C — Hugging Face Spaces (Gradio)
+
+The Gradio version is fully prepared in the **`hf_space/`** folder (app + README + `deploy.sh`). *Heads up:* as of 2026, Hugging Face requires a **PRO subscription** to host Gradio/Docker Spaces on the free tier (static-only spaces remain free but cannot run Python apps). If you have PRO:
+
+```bash
+bash hf_space/deploy.sh
+```
+
+It creates the Space, copies the trained model, and pushes — your demo appears at `https://huggingface.co/spaces/adityashirsatrao007/civil-concrete-strength-predictor`.
+
+[Back to top ^](#table-of-contents)
+
+---
+
+# 16. Where everything comes from (dataset and model provenance)
+
+A short "receipt" of every file so you can always answer *"where did you get that?"*
+
+## Where the dataset comes from
+
+- **Origin:** UCI Machine Learning Repository, donated by **Prof. I-Cheng Yeh** (Chung-Hua University, Taiwan), 2007. 1,030 real, lab-tested concrete mixes.
+- **Official page:** https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength
+- **Direct download:** https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip
+- **Citation DOI:** https://doi.org/10.24432/C5PK67
+
+In this repo the data is stored twice: **`data/Concrete_Data.xls`** (the file exactly as downloaded from UCI) and **`data/concrete.csv`** (a cleaned copy used for training). You can recreate the CSV from the XLS yourself with a single line:
+
+```python
+import pandas as pd
+pd.read_excel("data/Concrete_Data.xls").to_csv("data/concrete.csv", index=False)
+```
+
+## Where the trained model comes from (the honest answer)
+
+**The model is NOT downloaded or "pretrained" from the internet. It is trained by us, from scratch, in `train_model.py`, using the dataset above.** The full chain:
+
+| File | Where it comes from |
+|---|---|
+| `model/model.pkl` | Created by running `python train_model.py` — the trained Gradient Boosting model |
+| `model/scaler.pkl` | Created in the same run — the scaling statistics (mean/std) |
+| `model/feature_columns.pkl` | Same run — the input-column order |
+| `model/metrics.json` | Same run — R² 0.91 / MAE 3.29 / RMSE 4.75 / 1,030 samples |
+| `static/scatter.png`, `static/importance.png` | Plots drawn in the same run |
+
+**Reproduce it on your machine:** `pip install -r requirements.txt` then `python train_model.py`. You will get identical numbers (the seed is fixed at `random_state=42`).
+
+## "Pretrained model" — a useful difference to teach
+
+Students often hear the phrase *pretrained model* and get confused. The distinction:
+
+- A **pretrained model** is a model that was trained by someone else on a big, general dataset and then **downloaded** into your project (e.g., YOLO for object detection, BERT for text, ResNet for images — typically downloaded from a hub like **Hugging Face**).
+- **This project trains its own model from scratch.** We do not download any model, because our model is specific to this small dataset (1,030 concrete mixes) and training takes seconds on a laptop anyway.
+
+In other words: *YOLO/BERT = download the brain; our project = grow the brain from data.* Both are "ML"; only the origin of the model's knowledge differs.
+
+## Where the deployed app gets the model from
+
+Every deployment option in [Section 15](#15-deploy-it-online-share-your-demo-with-anyone) runs the same `model/*.pkl` files checked into this repo — the Flask app (`app.py`), the Streamlit app (`streamlit_app.py`) and the Gradio Space (`hf_space/app.py`) all `joblib.load()` the same trained artifacts. That's why training once makes all three demos work.
+
+[Back to top ^](#table-of-contents)
 
 ---
 
