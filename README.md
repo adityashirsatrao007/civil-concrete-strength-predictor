@@ -6,7 +6,7 @@
 
 > **🎓 Teacher / presenter?** Go straight to the [**30-minute demo guide**](#teachers-30-minute-demo-guide-start-here) — a complete word-for-word script, checklist and Q&A that walks you (and your students) through this whole README in half an hour.
 
-> **Want to see it live without installing anything?** The presenter can generate a free public link in under a minute — see [Section 15: Deploy it online](#15-deploy-it-online-share-your-demo-with-anyone).
+> **Live demo — no install, open this in class:** the model runs entirely in the visitor's browser at **https://adityashirsatrao007.github.io/concrete-strength-predictor-demo/** — see [Section 15](#15-deploy-it-online-share-your-demo-with-anyone) for how it works and how to host your own.
 
 | | |
 | --- | --- |
@@ -746,6 +746,7 @@ civil-concrete-strength-predictor/
 ├── app.py                    # Flask web server — loads model, serves the site, /predict API
 ├── streamlit_app.py          # Same demo as a Streamlit app (used for free cloud deploy)
 ├── train_model.py            # The whole ML pipeline: load → split → scale → train → save
+├── export_web_model.py       # Exports the trained model to web/model.json (browser demo)
 ├── share_live.sh             # Start app + instant public URL (Cloudflare quick tunnel)
 ├── requirements.txt          # Python libraries needed (Flask version)
 ├── requirements_streamlit.txt# Libraries needed for the Streamlit cloud version
@@ -770,6 +771,14 @@ civil-concrete-strength-predictor/
 ├── templates/
 │   ├── index.html            # The prediction page (form)
 │   └── insights.html         # Metrics + plots page
+│
+├── web/                      # The permanent, in-browser live demo (deployed on GitHub Pages)
+│   ├── index.html            # Demo page — the model runs 100% in the visitor's browser
+│   ├── predict.js            # The exported Gradient Boosting logic in plain JavaScript
+│   ├── model.json            # The trained model as JSON (trees + scaler) — 175 KB
+│   ├── app.js / style.css    # Demo UI
+│   ├── scatter.png / importance.png
+│   └── package.json / test.js # Node test that verifies JS == scikit-learn predictions
 │
 └── hf_space/                 # Gradio version, ready for Hugging Face Spaces
     ├── app.py                # The Gradio demo app
@@ -901,15 +910,28 @@ For teaching, feel free to fork this README into your own notes — that's what 
 
 # 15. Deploy it online — share your demo with anyone
 
-"Putting it online" is the last step of the ML pipeline. Three free ways to do it — pick one.
+"Putting it online" is the last step of the ML pipeline. **Option A is already deployed for this project** — the rest are how to host your own copy, anywhere.
 
 | Option | Effort | Stays online | Best for |
 |---|---|---|---|
-| **A. Instant live link** (Cloudflare quick tunnel) | ~1 minute, no account | Only while your PC is on | Class demo tomorrow |
-| **B. Permanent free app** (Streamlit Community Cloud) | ~3 minutes, free GitHub account | Yes, forever | Sharing after the class |
-| **C. Hugging Face Spaces** (Gradio) | ~2 minutes, needs PRO (2026) | Yes | Only if you have HF PRO |
+| **A. GitHub Pages (in-browser model)** | ✅ Already deployed | Yes, forever | Give the class a link right now |
+| **B. Instant live link** (Cloudflare quick tunnel) | ~1 minute, no account | Only while your PC is on | Live extra link from your laptop |
+| **C. Permanent free app** (Streamlit Community Cloud) | ~3 minutes, free GitHub account | Yes, forever | A server-based app with the plots |
+| **D. Hugging Face Spaces** (Gradio) | ~2 minutes, needs PRO (2026) | Yes | Only if you have HF PRO |
 
-## Option A — Instant live link (no account, ~1 minute)
+## Option A — Live now: GitHub Pages (permanent, already deployed)
+
+**https://adityashirsatrao007.github.io/concrete-strength-predictor-demo/**
+
+How this one works is a fun talking point: the trained model was **exported to a 175 KB JSON file** and the prediction logic was **re-written in plain JavaScript** — so the entire ML model runs **100% in the visitor's browser**. No server, no install, works forever, and family/students can't break it.
+
+- App source lives in the **`web/`** folder of this repo.
+- The browser JS was verified to produce **exactly the same predictions as scikit-learn** (demo mix → 51.6670 MPa).
+- Re-export the model anytime (after retraining) with `python export_web_model.py`.
+
+> Deploying a static site like this is one-time heroics: push the `web/` folder to a GitHub repo, then enable **Settings → Pages → deploy from branch**. GitHub hosts it for free at `https://<username>.github.io/<repo-name>/`. (This project's demo uses its own small public repo: [concrete-strength-predictor-demo](https://github.com/adityashirsatrao007/concrete-strength-predictor-demo).)
+
+## Option B — Instant live link (no account, ~1 minute)
 
 A **Cloudflare quick tunnel** gives you a random public URL that points to the app running on YOUR computer. No signup, no upload — but the link dies the moment you close the terminal.
 
@@ -931,7 +953,7 @@ https://some-random-words.trycloudflare.com   ← share THIS
 
 Anyone on the internet can open that link and use the predictor. Keep the terminal open for the whole class.
 
-## Option B — Permanent free app (Streamlit Community Cloud, ~3 minutes)
+## Option C — Permanent free app (Streamlit Community Cloud, ~3 minutes)
 
 This gives you a **long-lived public URL** hosted for free. Everything needed is already in this repo — you just point the cloud at it.
 
@@ -946,9 +968,9 @@ This gives you a **long-lived public URL** hosted for free. Everything needed is
 Notes:
 - `streamlit_app.py` and `requirements_streamlit.txt` are already written and tested in this repo — no extra setup.
 - Streamlit's free tier works for teaching demos (apps sleep after inactivity and wake up on the next visit).
-- Deploy the **Streamlit** version (Option B) OR the **Flask** one (Option A) — they both use the same `model/` files.
+- Deploy the **Streamlit** version (Option C) OR the **Flask** one (Option B) — they both use the same `model/` files.
 
-## Option C — Hugging Face Spaces (Gradio)
+## Option D — Hugging Face Spaces (Gradio)
 
 The Gradio version is fully prepared in the **`hf_space/`** folder (app + README + `deploy.sh`). *Heads up:* as of 2026, Hugging Face requires a **PRO subscription** to host Gradio/Docker Spaces on the free tier (static-only spaces remain free but cannot run Python apps). If you have PRO:
 
@@ -1005,7 +1027,11 @@ In other words: *YOLO/BERT = download the brain; our project = grow the brain fr
 
 ## Where the deployed app gets the model from
 
-Every deployment option in [Section 15](#15-deploy-it-online-share-your-demo-with-anyone) runs the same `model/*.pkl` files checked into this repo — the Flask app (`app.py`), the Streamlit app (`streamlit_app.py`) and the Gradio Space (`hf_space/app.py`) all `joblib.load()` the same trained artifacts. That's why training once makes all three demos work.
+Every deployment option in [Section 15](#15-deploy-it-online-share-your-demo-with-anyone) starts from the **same trained artifacts**:
+- The Flask app (`app.py`), the Streamlit app (`streamlit_app.py`) and the Gradio Space (`hf_space/app.py`) all `joblib.load()` the same `model/model.pkl`, `model/scaler.pkl` and `model/feature_columns.pkl`.
+- The browser demo (`web/`) instead reads **`web/model.json`** — a one-way export created by `export_web_model.py` from the same `model.pkl`. Walking 300 trees in JavaScript reproduces scikit-learn's predictions exactly (a Node test in `web/test.js` verifies this), which is what lets the deployed Pages site run with no server at all.
+
+That's why training once makes all four demos work.
 
 [Back to top ^](#table-of-contents)
 

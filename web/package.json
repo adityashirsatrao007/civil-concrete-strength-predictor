@@ -1,0 +1,9 @@
+{
+  "name": "civil-concrete-strength-predictor-web",
+  "version": "1.0.0",
+  "description": "Static browser demo of the concrete strength ML model",
+  "private": true,
+  "scripts": {
+    "test": "node test.js"
+  }
+}

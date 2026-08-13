@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concrete Compressive Strength Predictor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Concrete Compressive Strength Predictor</h1>
+      <p class="sub">Machine learning demo for civil engineering &middot; Gradient Boosting &middot; R&sup2; = 0.91 &middot; runs 100% in your browser</p>
+    </header>
+
+    <p class="status" id="status">Loading model&hellip;</p>
+
+    <div class="grid">
+      <label>Cement (kg/m&sup3;)
+        <input type="range" id="cement" min="102" max="540" step="0.5" value="270" /><output>270</output>
+      </label>
+      <label>Blast Furnace Slag (kg/m&sup3;)
+        <input type="range" id="slag" min="0" max="360" step="0.5" value="73" /><output>73</output>
+      </label>
+      <label>Fly Ash (kg/m&sup3;)
+        <input type="range" id="ash" min="0" max="200" step="0.5" value="54" /><output>54</output>
+      </label>
+      <label>Water (kg/m&sup3;)
+        <input type="range" id="water" min="121" max="247" step="0.5" value="162" /><output>162</output>
+      </label>
+      <label>Superplasticizer (kg/m&sup3;)
+        <input type="range" id="superplasticizer" min="0" max="32" step="0.1" value="6" /><output>6</output>
+      </label>
+      <label>Coarse Aggregate (kg/m&sup3;)
+        <input type="range" id="coarse_agg" min="801" max="1145" step="1" value="1050" /><output>1050</output>
+      </label>
+      <label>Fine Aggregate (kg/m&sup3;)
+        <input type="range" id="fine_agg" min="594" max="993" step="1" value="780" /><output>780</output>
+      </label>
+      <label>Age (days)
+        <input type="range" id="age" min="1" max="365" step="1" value="28" /><output>28</output>
+      </label>
+    </div>
+
+    <button id="predict" disabled>Predict Strength</button>
+
+    <div class="result" id="result">
+      <div class="value" id="value"></div>
+      <div class="grade" id="grade"></div>
+    </div>
+
+    <div class="plots">
+      <figure><img src="scatter.png" alt="Predicted vs actual" /><figcaption>Predicted vs Actual (test set, 206 mixes)</figcaption></figure>
+      <figure><img src="importance.png" alt="Feature importances" /><figcaption>Feature importances &mdash; age and cement dominate</figcaption></figure>
+    </div>
+
+    <footer>
+      Trained on 1,030 lab-tested mixes (UCI dataset, Prof. I-Cheng Yeh). Teaching demo only &mdash; not a certified design tool.
+      Full course &amp; source: <a href="https://github.com/adityashirsatrao007/civil-concrete-strength-predictor">github.com/adityashirsatrao007/civil-concrete-strength-predictor</a>
+    </footer>
+  </div>
+
+  <script src="predict.js"></script>
+  <script>
+    // live slider value readout
+    document.querySelectorAll(".grid input").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        inp.nextElementSibling.textContent = inp.value;
+      });
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
