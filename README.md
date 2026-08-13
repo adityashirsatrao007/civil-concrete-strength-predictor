@@ -69,6 +69,7 @@
 - [14. Credits, dataset citation & license](#14-credits-dataset-citation-and-license)
 - [15. Deploy it online — share your demo with anyone](#15-deploy-it-online-share-your-demo-with-anyone)
 - [16. Where everything comes from (dataset and model provenance)](#16-where-everything-comes-from-dataset-and-model-provenance)
+- [17. Semester roadmap: subjects mapped to ML project ideas](#17-semester-roadmap-subjects-mapped-to-ml-project-ideas)
 
 ---
 
@@ -1034,6 +1035,52 @@ Every deployment option in [Section 15](#15-deploy-it-online-share-your-demo-wit
 - The browser demo (`web/`) instead reads **`web/model.json`** — a one-way export created by `export_web_model.py` from the same `model.pkl`. Walking 300 trees in JavaScript reproduces scikit-learn's predictions exactly (a Node test in `web/test.js` verifies this), which is what lets the deployed Pages site run with no server at all.
 
 That's why training once makes all four demos work.
+
+[Back to top ^](#table-of-contents)
+
+---
+
+# 17. Semester roadmap: subjects mapped to ML project ideas
+
+*For students who have just started their semester (presented here as a one-page handout idea).*
+
+**You are not expected to understand the subjects below yet — you will meet them over the next two years. This is your treasure map.** Every civil subject contains an "input → predict a number" problem, and the exact pipeline you saw in this project (get data → split → scale → train → test → deploy) works on every single one of them.
+
+**How to use this page:**
+- For the first month, just understand the **concrete demo** — that *is* the whole machine.
+- As each subject is taught through the semester, tick the matching idea: "ah, *that's* the number you could predict."
+- At the end of the semester (or for your **TY Seminar**, code `EL610`), pick **ONE** and build it.
+
+## Second Year (Sem 3 & 4) — the ideas start simple
+
+| Subject | The ML question hidden inside it | Effort |
+|---|---|---|
+| Mechanics of Solids / Structural Mechanics | Predict **beam deflection** from span, load, section (dataset can be generated from the Euler–Bernoulli formulas you're learning!) | 🟢 Easy |
+| Surveying | Classify **terrain/land-use** from coordinates or images | 🟡 Medium |
+| Urban Transportation Planning | Predict **trip generation / traffic volume** from land-use and population | 🟢 Easy |
+| Highway Engineering | Predict **pavement condition** or skid resistance from traffic + material data | 🟡 Medium |
+| Hydraulics Engineering | Predict **head loss / discharge** — can ML beat the Manning/Chezy formula? | 🟢 Easy |
+| Building Planning & Construction | Predict **cost or material quantity** from building parameters | 🟢 Easy |
+
+## Third Year (Sem 5 & 6) — the ideas go deep
+
+| Subject | The ML question hidden inside it | Effort |
+|---|---|---|
+| Geotechnical Engineering | Predict **bearing capacity / settlement** from SPT N-value, water table, soil type | 🟡 Medium |
+| Foundation Engineering | Predict **pile capacity** from soil logs and pile dimensions | 🟢 Easy |
+| Water Quality Engineering | Predict **Water Quality Index / drinkability** from pH, hardness, TDS, turbidity (free Kaggle dataset) | 🟢 Easy |
+| Traffic Engineering & ITS | Predict **congestion level** or **accident severity** from traffic data | 🟡 Medium |
+| Geomatics Engineering | **Land-use classification** from satellite images (image ML — the "next level") | 🔴 Advanced |
+| Irrigation / Hydraulic Structures | Predict **evaporation or rainfall** for reservoir planning | 🟡 Medium |
+
+## The running message
+
+> "This concrete project is one cell of a huge table. By the time you finish your TY, every subject on your syllabus becomes a 'number to predict'. Machine Learning is not a replacement for civil engineering — it's a calculator that sits on top of everything you study. And as you saw, the model even *rediscovered* the water-cement law on its own."
+
+**For the presenter (adapt now vs later):**
+- **Month 1 (now):** give the concrete demo only. Say: *"keep this one idea in your head — 'inputs → a number' — and notice it appear in every subject."*
+- **Mid-semester:** revisit with 5 minutes + one of the 🟢 projects (beam deflection or water quality are the easiest).
+- **End of semester:** run a mini-workshop where each student maps their own subject to an idea, then demo ONE built live.
 
 [Back to top ^](#table-of-contents)
 
