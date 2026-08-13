@@ -2,6 +2,7 @@ import os
 import json
 import joblib
 import numpy as np
+import pandas as pd
 from flask import Flask, request, jsonify, render_template
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -33,7 +34,7 @@ def predict():
     except (KeyError, TypeError, ValueError):
         return jsonify({"error": "All numeric feature values are required."}), 400
 
-    X = scaler.transform(np.array([row]))
+    X = scaler.transform(pd.DataFrame([row], columns=feature_columns))
     strength = float(model.predict(X)[0])
     return jsonify({"strength_mpa": round(strength, 3), "grade": grade(strength)})
 
