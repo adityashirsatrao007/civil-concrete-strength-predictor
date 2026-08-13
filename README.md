@@ -74,12 +74,15 @@ This section is the **battle plan**. Follow it top to bottom for a complete expl
 
 ## What you need before the class
 
-| Item | What for |
-|---|---|
-| A computer with **Python 3.9+** installed | Coding + model training |
-| A web browser | The demo website |
-| ~200 MB of free space | For Python libraries |
-| This repo downloaded | `git clone https://github.com/adityashirsatrao007/civil-concrete-strength-predictor.git` |
+| Item | What for | How to get it |
+|---|---|---|
+| A computer | Run the code | Any Windows / Mac / Linux laptop (no special hardware, no GPU) |
+| **Python 3.9+** | The language everything is written in | [python.org/downloads](https://www.python.org/downloads/) — **tick "Add python.exe to PATH"** in the installer |
+| A web browser | The demo website | Edge / Chrome / Firefox — already on any PC |
+| ~200 MB free space | Python libraries | Nothing to do |
+| The project files | All the code + data | Green **Code** button on GitHub → **Download ZIP**, or `git clone` |
+
+> **Great news — you do NOT need:** Git (a ZIP download works), an IDE (Notepad is enough; VS Code is optional), Anaconda, Docker, a GPU, or any paid software. The whole project runs on free, built-in tools.
 
 ## First-time setup (run once, ~3 minutes)
 
@@ -88,13 +91,80 @@ Open a **terminal** and run these four lines, one by one:
 ```bash
 cd civil-concrete-strength-predictor
 pip install -r requirements.txt
-python3 train_model.py          # optional — retrains, refreshes plots/metrics
-python3 app.py                  # starts the website
+python train_model.py                # Windows: "python" — Mac/Linux: "python3"
+python app.py                        # Windows: "python" — Mac/Linux: "python3"
 ```
 
 When you see `Running on http://127.0.0.1:5000`, the site is live. Open **http://localhost:5000** in your browser.
 
 > If port **5000 is busy**, open `app.py`, find the last line, and change `port=5000` to something free like `port=5001`, then open that port instead.
+
+## Windows setup — step by step (if the shortcut above wasn't enough)
+
+### Step 1 — Install Python
+1. Go to **https://www.python.org/downloads/** and click the yellow **Download Python 3.x** button.
+2. Run the installer. **CRITICAL:** on the first screen, tick the box **"Add python.exe to PATH"** — otherwise nothing will work. Then click **Install Now**.
+3. Verify it worked. Open **Command Prompt** (press `Win + R`, type `cmd`, press Enter) and type:
+   ```
+   python --version
+   ```
+   You should see `Python 3.12.x` (or similar). If instead it says *"'python' is not recognized"*, you skipped the PATH tick — re-run the installer and tick it.
+
+### Step 2 — Download the project (no Git needed)
+1. Open the repo in your browser: **https://github.com/adityashirsatrao007/civil-concrete-strength-predictor**
+2. Click the green **Code** button → **Download ZIP**.
+3. Unzip it anywhere you like (e.g. your **Desktop**). The folder will be named `civil-concrete-strength-predictor-main`.
+
+### Step 3 — Open a terminal inside the project folder
+1. In File Explorer, go into the `civil-concrete-strength-predictor-main` folder.
+2. Click inside the **address bar** at the top, type `cmd`, and press **Enter**.
+   → A black Command Prompt window opens, already sitting in the correct folder. (The prompt text should end with `civil-concrete-strength-predictor-main>`.)
+
+### Step 4 — Create a virtual environment (recommended)
+Type these two lines, pressing Enter after each:
+```
+py -m venv .venv
+.venv\Scripts\activate
+```
+**Success = you see `(.venv)` at the start of the prompt line.** (If `py` is not recognised, use `python` instead.)
+
+### Step 5 — Install the required libraries (~2 minutes)
+```
+pip install -r requirements.txt
+```
+You'll see it download packages and finish with lines like *"Successfully installed numpy-... pandas-... scikit-learn-..."* — that's everything the project needs.
+
+### Step 6 — (Optional) Re-train the model
+```
+python train_model.py
+```
+You should see the three model scores print (Ridge 0.63, Random Forest 0.88, Gradient Boosting 0.91) and a "Saved best model: GradientBoosting" message. Skip this if you just want to show the website.
+
+### Step 7 — Start the website
+```
+python app.py
+```
+Wait for the line: **`Running on http://127.0.0.1:5000`**.
+
+### Step 8 — Open it in your browser
+- Open **http://localhost:5000**.
+- If **Windows Firewall** pops up → click **Allow access** (Private networks is fine).
+- You should see the dark "Concrete Compressive Strength Predictor" form. Type `270 73 54 162 6 1050 780 28` and click **Predict Strength** → **51.7 MPa, High strength (M40+)**.
+
+### Step 9 — Stop the server when done
+Back in the terminal, press **Ctrl + C**.
+
+### Windows troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `'python' is not recognized as...` | You skipped "Add python.exe to PATH". Re-install Python and tick it, then close & reopen the terminal. |
+| `py` or `python` still not found | Try the other one (`python` → `py` and vice-versa). |
+| `Running on http://127.0.0.1:5000` but page won't open | Try **http://127.0.0.1:5000** instead of `localhost`. |
+| "port 5000 is already in use" | Open `app.py`, change the last line `port=5000` → `port=5001`, run `python app.py` again, open `http://localhost:5001`. |
+| Windows Firewall dialog | Click **Allow access** — it's just telling you the app wants to listen on a port. |
+| Install error mentioning "Microsoft Visual C++ Build Tools" | Download & run it once from https://visualstudio.microsoft.com/visual-cpp-build-tools — only needed in rare cases. |
+| Weird Chinese/emoji characters in the terminal | Run `chcp 65001` in the terminal to switch it to Unicode. |
 
 ## Quick health check — is the model working? (30 seconds)
 
@@ -622,24 +692,37 @@ There's also an **Insights page** ([`templates/insights.html`](templates/insight
 
 ## 8.2 Run it on YOUR laptop
 
+The quick version is in the [Teacher's guide](#teachers-30-minute-demo-guide-start-here) (with a full Windows walkthrough). Here is the short form for both platforms.
+
 **One-time setup** (create a virtual environment so packages don't clash with your system):
 
 ```bash
-cd civil-concrete-strength-predictor
+# Windows (command prompt / powershell)
+py -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+
+# Mac / Linux
 python3 -m venv .venv
-source .venv/bin/activate            # Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
 **Train the model** (optional — retrains and produces fresh plots/metrics):
 
 ```bash
+# Windows
+python train_model.py
+# Mac / Linux
 python3 train_model.py
 ```
 
 **Start the website:**
 
 ```bash
+# Windows
+python app.py
+# Mac / Linux
 python3 app.py
 ```
 
