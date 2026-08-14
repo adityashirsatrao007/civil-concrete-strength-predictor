@@ -6,7 +6,7 @@ It's written for civil engineering students who've never touched code or ML befo
 
 A live version runs entirely in your browser, no install needed: **https://adityashirsatrao007.github.io/concrete-strength-predictor-demo/** (how it works: [Section 15](#15-deploy-it-online-share-your-demo-with-anyone)).
 
-If you're presenting this in class, the [30-minute demo guide](#teachers-30-minute-demo-guide-start-here) is a ready-to-read script with a checklist and Q&A.
+If you want to present this to your batch, the [30-minute demo guide](#30-minute-demo-guide-start-here) is a ready-to-read script with a checklist and Q&A.
 
 ### In short
 
@@ -27,7 +27,7 @@ Using 1,030 real lab-tested concrete mixes, we train a model to predict a concre
 
 **Part 0 — Background (no prior knowledge needed)**
 
-- [⭐ Teacher's 30-minute demo guide (start here)](#teachers-30-minute-demo-guide-start-here)
+- [⭐ 30-minute demo guide (start here)](#30-minute-demo-guide-start-here)
 - [1. What is this project? (TL;DR)](#1-what-is-this-project-tldr)
 - [2. What you need to follow along](#2-what-you-need-to-follow-along)
 - [3. Machine Learning from absolute zero](#3-machine-learning-from-absolute-zero)
@@ -77,11 +77,11 @@ Using 1,030 real lab-tested concrete mixes, we train a model to predict a concre
 
 ---
 
-# Teacher's 30-minute demo guide (start here)
+# 30-minute demo guide (start here)
 
 This section is a quick way through the whole thing. Follow it top to bottom for a complete explanation-from-zero demo; everything mentioned here is explained in detail in the sections below.
 
-## What you need before the class
+## What you need before you present
 
 | Item | What for | How to get it |
 |---|---|---|
@@ -200,7 +200,7 @@ If all three pass, the entire project is working — no other steps are needed. 
 > show him example houses, he guesses, you correct him, repeat thousands of times — and his guesses get good.
 > The computer never 'understands' concrete chemistry. It just studies **1,030 real, lab-tested mixes** and learns the pattern."
 
-**Memory hook for the class:** *Data + Answers → the computer finds the Rules.* (This is the entire sentence of Machine Learning.)
+**Memory hook:** *Data + Answers → the computer finds the Rules.* (This is the entire idea of Machine Learning.)
 
 ### 0:06 — The ingredients (3 min, point at the form)
 Walk down the 8 input boxes you can see on the screen:
@@ -242,7 +242,7 @@ Walk down the 8 input boxes you can see on the screen:
 
 > "The scatter plot: each dot is one test mix. Dots hugging the **red diagonal line** are predictions that matched reality. The tighter the cloud, the better the model."
 
-### 0:20 — The honesty slide (3 min, evaluators love this)
+### 0:20 — The honesty slide (3 min, anyone evaluating your work will love this)
 > "Now the honest limits:
 > 1. This is a **teaching demo, not a certified design tool** — real construction still follows IS 456 / ACI 318 and physical cube tests.
 > 2. **It can't extrapolate.** Feed it water = 0 or age = 9999 and it returns nonsense, because it only knows the range it trained on (strength ≈ 2–82 MPa).
@@ -698,7 +698,7 @@ There's also an **Insights page** ([`templates/insights.html`](templates/insight
 
 ## 8.2 Run it on YOUR laptop
 
-The quick version is in the [Teacher's guide](#teachers-30-minute-demo-guide-start-here) (with a full Windows walkthrough). Here is the short form for both platforms.
+The quick version is in the [demo guide](#30-minute-demo-guide-start-here) (with a full Windows walkthrough). Here is the short form for both platforms.
 
 **One-time setup** (create a virtual environment so packages don't clash with your system):
 
@@ -923,7 +923,7 @@ For teaching, feel free to fork this README into your own notes — that's what 
 
 | Option | Effort | Stays online | Best for |
 |---|---|---|---|
-| **A. GitHub Pages (in-browser model)** | ✅ Already deployed | Yes, forever | Give the class a link right now |
+| **A. GitHub Pages (in-browser model)** | ✅ Already deployed | Yes, forever | Share a link with your batch right now |
 | **B. Instant live link** (Cloudflare quick tunnel) | ~1 minute, no account | Only while your PC is on | Live extra link from your laptop |
 | **C. Permanent free app** (Streamlit Community Cloud) | ~3 minutes, free GitHub account | Yes, forever | A server-based app with the plots |
 | **D. Hugging Face Spaces** (Gradio) | ~2 minutes, needs PRO (2026) | Yes | Only if you have HF PRO |
@@ -932,7 +932,7 @@ For teaching, feel free to fork this README into your own notes — that's what 
 
 **https://adityashirsatrao007.github.io/concrete-strength-predictor-demo/**
 
-![QR code to the live demo](static/demo-qr.png) <!-- students can scan this in class -->
+![QR code to the live demo](static/demo-qr.png) <!-- your batch can scan this -->
 
 How this one works is a fun talking point: the trained model was **exported to a 175 KB JSON file** and the prediction logic was **re-written in plain JavaScript** — so the entire ML model runs **100% in the visitor's browser**. No server, no install, works forever, and family/students can't break it.
 
@@ -1085,7 +1085,7 @@ That's why training once makes all four demos work.
 
 > "This concrete project is one cell of a huge table. By the time you finish your TY, every subject on your syllabus becomes a 'number to predict'. Machine Learning is not a replacement for civil engineering — it's a calculator that sits on top of everything you study. And as you saw, the model even *rediscovered* the water-cement law on its own."
 
-**For the presenter (adapt now vs later):**
+**For you (adapt now vs later):**
 - **Month 1 (now):** give the concrete demo only. Say: *"keep this one idea in your head — 'inputs → a number' — and notice it appear in every subject."*
 - **Mid-semester:** revisit with 5 minutes + one of the 🟢 projects (beam deflection or water quality are the easiest).
 - **End of semester:** run a mini-workshop where each student maps their own subject to an idea, then demo ONE built live.
