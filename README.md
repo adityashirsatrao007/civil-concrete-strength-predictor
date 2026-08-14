@@ -1,16 +1,16 @@
 # Concrete Compressive Strength — Predictor
 
-**A complete, beginner-friendly Machine Learning project that predicts the compressive strength of concrete from its mix ingredients — explained from absolute zero, in plain language, for civil engineering students.**
+Concrete strength is normally found by crushing a test cube after 28 days of curing — slow, and you only get the answer a month later. This project shows how Machine Learning can predict that strength in seconds, straight from the mix recipe (cement, water, sand, aggregate, and so on).
 
-> This README is a small course, not just documentation. If you have never written code or used Machine Learning in your life, start at [Section 1](#1-what-is-this-project-tldr). Every term you hear ("dataset", "model", "feature", "R-squared", "overfitting"...) is defined in plain English in [Section 11: Glossary](#11-glossary) and explained where it first appears.
+It's written for civil engineering students who've never touched code or ML before. There's no assumed background — every new word (dataset, model, feature, R², overfitting…) is explained in plain language the first time it shows up, and collected in the [glossary](#11-glossary).
 
-> **🎓 Teacher / presenter?** Go straight to the [**30-minute demo guide**](#teachers-30-minute-demo-guide-start-here) — a complete word-for-word script, checklist and Q&A that walks you (and your students) through this whole README in half an hour.
+A live version runs entirely in your browser, no install needed: **https://adityashirsatrao007.github.io/concrete-strength-predictor-demo/** (how it works: [Section 15](#15-deploy-it-online-share-your-demo-with-anyone)).
 
-> **Live demo — no install, open this in class:** the model runs entirely in the visitor's browser at **https://adityashirsatrao007.github.io/concrete-strength-predictor-demo/** — see [Section 15](#15-deploy-it-online-share-your-demo-with-anyone) for how it works and how to host your own.
+If you're presenting this in class, the [30-minute demo guide](#teachers-30-minute-demo-guide-start-here) is a ready-to-read script with a checklist and Q&A.
 
-### About this project (in brief)
+### In short
 
-This is a **small, end-to-end Machine Learning project for civil engineering students**. Using 1,030 real lab-tested concrete mixes, we teach a model to **predict a concrete's compressive strength (in MPa) from its 8 mix ingredients** (cement, slag, fly ash, water, superplasticizer, coarse/fine aggregate, and age) — instead of waiting 28 days to crush a test cube. It comes with a trained model, a beginner-friendly course (this README, from zero), and a ready-to-use website + live in-browser demo so you can type in a mix and get an instant prediction. No prior coding or ML knowledge is needed.
+Using 1,030 real lab-tested concrete mixes, we train a model to predict a concrete's compressive strength (MPa) from its 8 mix ingredients — instead of waiting 28 days to break a cube. Along with the trained model you get a website you can type a mix into and get an instant prediction. You don't need any coding or ML experience to follow along.
 
 | | |
 | --- | --- |
@@ -19,7 +19,7 @@ This is a **small, end-to-end Machine Learning project for civil engineering stu
 | **Mean error** | ±3.29 MPa (MAE) |
 | **Data** | 1,030 real lab-tested concrete samples (UCI ML Repository, Prof. I-Cheng Yeh) |
 | **Stack** | Python + scikit-learn + Flask + HTML/JS |
-| **Audience** | Civil engineering students, absolute beginners in ML |
+| **Level** | Absolute beginner — no code or ML background needed |
 
 ---
 
@@ -29,7 +29,7 @@ This is a **small, end-to-end Machine Learning project for civil engineering stu
 
 - [⭐ Teacher's 30-minute demo guide (start here)](#teachers-30-minute-demo-guide-start-here)
 - [1. What is this project? (TL;DR)](#1-what-is-this-project-tldr)
-- [2. Who is this for, and what do you need?](#2-who-is-this-for-and-what-do-you-need)
+- [2. What you need to follow along](#2-what-you-need-to-follow-along)
 - [3. Machine Learning from absolute zero](#3-machine-learning-from-absolute-zero)
   - [3.1 Traditional programming vs Machine Learning](#31-traditional-programming-vs-machine-learning)
   - [3.2 The "teacher and student" analogy](#32-the-teacher-and-student-analogy)
@@ -79,7 +79,7 @@ This is a **small, end-to-end Machine Learning project for civil engineering stu
 
 # Teacher's 30-minute demo guide (start here)
 
-This section is the **battle plan**. Follow it top to bottom for a complete explanation-from-zero demo. Everything you see here is explained in full detail in the sections below it — this is the *executive version* for one sitting.
+This section is a quick way through the whole thing. Follow it top to bottom for a complete explanation-from-zero demo; everything mentioned here is explained in detail in the sections below.
 
 ## What you need before the class
 
@@ -284,23 +284,20 @@ It even comes with a website (Flask web app) where you type in the mix quantitie
 
 ---
 
-# 2. Who is this for, and what do you need?
+# 2. What you need to follow along
 
-**For you** — a civil engineering student (or anyone) who has **zero** Machine Learning or coding experience. Every concept is introduced from scratch. The only things you will see that might be new are:
+You don't need any prior coding or ML experience — everything is built up from scratch. The few tools we use are:
 
-| Thing | What it is |
+| Tool | What it is |
 |---|---|
-| **Python** | The programming language used here — English-like instructions for a computer |
-| **pandas / numpy** | Python libraries (toolboxes) for working with tables of numbers (like Excel on steroids) |
-| **scikit-learn** | Python's most popular Machine Learning toolbox — it does the "learning" for you |
-| **Flask** | A tiny Python web server that shows our model online |
+| **Python** | The language the project is written in — instructions for a computer, written in a fairly readable way |
+| **pandas / numpy** | Toolboxes for working with tables of numbers (think Excel, but in code) |
+| **scikit-learn** | The ML toolbox that does the actual "learning" |
+| **Flask** | A tiny web server that puts the model on a webpage |
 
-You do **not** need to memorise the code. Read it to *understand the steps* — the story is more important than the syntax.
+Don't worry about memorising any of the code. Read it to follow the steps — the overall story matters more than the exact syntax.
 
-**You need on your machine** (optional but recommended): 
-- Python 3.9+ installed, and a web browser.
-- The libraries in [`requirements.txt`](requirements.txt).
-- Follow exact run instructions in [Section 8.2](#82-run-it-on-your-laptop).
+To actually run it (optional — the [live demo](#15-deploy-it-online-share-your-demo-with-anyone) works without this): Python 3.9+, a browser, and the libraries listed in [`requirements.txt`](requirements.txt). Setup steps are in [Section 8.2](#82-run-it-on-your-laptop).
 
 [Back to top ^](#table-of-contents)
 
