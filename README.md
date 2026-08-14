@@ -683,7 +683,7 @@ The (Gradient Boosting) model can even rank its own inputs by how much each cont
 
 **How to read it for a demo:** the model independently "discovered" civil-engineering theory — **curing age and cement content dominate strength**, water is the third biggest factor (water-cement ratio!), and the aggregates matter least. That is a beautiful talking point: the ML model reached the same conclusions textbooks teach.
 
-## 7.6 The math, written out (for the curious)
+## 7.6 The math, written out
 
 You don't need any of this to *use* the project — but if a teacher or batchmate asks "but what is it actually calculating?", here are the real formulas.
 
