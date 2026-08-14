@@ -272,7 +272,7 @@ Walk down the 8 input boxes you can see on the screen:
 
 Concrete strength is usually measured by crushing a concrete cube in a machine after **28 days** of curing. That is slow and expensive.
 
-This project teaches a **Machine Learning model** to *predict* that strength instantly, using only the recipe of the mix — the amount of cement, water, sand, aggregate, etc. — without waiting 28 days and without breaking a single cube.
+This project teaches a **Machine Learning model** to *predict* that strength, using only the recipe of the mix — the amount of cement, water, sand, aggregate, etc. — instead of crushing a test cube. You still tell it the curing age (e.g. 28 days); what it replaces is the destructive cube test, not the curing time itself.
 
 The model was trained on **1,030 real concrete mixes** that were actually tested in a lab (the famous UCI dataset). After training, it can look at a new mix recipe and say:
 
@@ -875,6 +875,8 @@ Being honest makes any demo *stronger*, not weaker. Memorise these points — a 
 4. **Hidden variables.** Real site strength depends on curing temperature, compaction, humidity, materials' actual properties, etc. — none are in the dataset.
 5. **It captures *correlation*, not *causation*.** The model learns statistical patterns from this dataset; it doesn't understand cement chemistry. Ethically, never overclaim "the model proves X causes Y".
 6. **Feature importance is a hint, not a law.** It ranks usefulness *within this data*, not absolute physical importance.
+7. **The grade label is an approximation.** The app shows "mean ≈ M40+". That is the model's predicted *mean* strength, not the IS 456 *characteristic* strength (fck, the 5% percentile), which runs lower. Don't quote the label as a certified grade — it's a rough guide.
+8. **The app now guards against nonsense inputs.** Impossible values (e.g. negative water, age 0) are rejected, and inputs outside the training ranges are flagged with a warning. That makes it safer to demo, but the underlying model is still only as good as its training data — see points 1–6.
 
 > Demo-safe script: *"Our goal was to learn the ML process on a real engineering dataset — and we reached 91% accuracy while the model itself rediscovered that age and cement dominate strength. For actual construction, of course, you still rely on IS/ACI codes and cube tests — ML is another tool in the box, not a replacement for standards."*
 
@@ -889,7 +891,7 @@ Being honest makes any demo *stronger*, not weaker. Memorise these points — a 
 3. **Remove salt-free scaling** — comment out the scaler lines and retrain. Does Gradient Boosting still do well? (Trees are scale-robust; Ridge will suffer.)
 4. **Drop the `ash` column** (importance ≈ 0.01). See how little R² changes.
 5. **Plot the data first (EDA):** before training, try `df.plot.scatter(x="cement", y="strength")` — you'll *see* the nonlinearity with your own eyes.
-6. **Break it on purpose:** query the website with `water=0` or `age=9999` and watch the model give a silly answer — direct proof of the extrapolation limit from [Section 12](#12-limitations-when-to-not-trust-the-model).
+6. **See the guardrails work:** the app rejects impossible inputs (`water=0`, `age=0`) with a clear error, and flags extrapolation (e.g. `age=9999`) with a warning — proof that the model only "knows" what it trained on, from [Section 12](#12-limitations-when-to-not-trust-the-model).
 
 [Back to top ^](#table-of-contents)
 

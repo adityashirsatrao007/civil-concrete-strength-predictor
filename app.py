@@ -64,6 +64,15 @@ def predict():
             )
         row.append(v)
 
+    # sanity check on the whole mix, not just each ingredient
+    mass_cols = ["cement", "slag", "ash", "water", "superplasticizer", "coarse_agg", "fine_agg"]
+    total_mass = sum(row[feature_columns.index(c)] for c in mass_cols)
+    if total_mass < 2000 or total_mass > 2600:
+        warnings.append(
+            f"Total mix mass = {total_mass:.0f} kg/m³, outside the usual 2,300–2,450 kg/m³ "
+            f"for real concrete — this combination may not be physically placeable."
+        )
+
     X = scaler.transform(pd.DataFrame([row], columns=feature_columns))
     strength = float(model.predict(X)[0])
     return jsonify({
@@ -74,10 +83,13 @@ def predict():
 
 
 def grade(strength):
+    # NOTE: this is the model's PREDICTED MEAN strength, not the IS 456
+    # characteristic strength (fck, the 5% percentile). Real M-grades run
+    # lower than the mean, so treat the label as an approximation only.
     if strength >= 40:
-        return "High strength concrete (M40+)"
+        return "High strength (mean ≈ M40+)"
     if strength >= 20:
-        return "Normal strength (M20 - M40)"
+        return "Normal strength (mean ≈ M20–M40)"
     return "Low strength"
 
 
