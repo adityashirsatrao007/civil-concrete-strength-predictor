@@ -8,6 +8,10 @@
 
 > **Live demo — no install, open this in class:** the model runs entirely in the visitor's browser at **https://adityashirsatrao007.github.io/concrete-strength-predictor-demo/** — see [Section 15](#15-deploy-it-online-share-your-demo-with-anyone) for how it works and how to host your own.
 
+### About this project (in brief)
+
+This is a **small, end-to-end Machine Learning project for civil engineering students**. Using 1,030 real lab-tested concrete mixes, we teach a model to **predict a concrete's compressive strength (in MPa) from its 8 mix ingredients** (cement, slag, fly ash, water, superplasticizer, coarse/fine aggregate, and age) — instead of waiting 28 days to crush a test cube. It comes with a trained model, a beginner-friendly course (this README, from zero), and a ready-to-use website + live in-browser demo so you can type in a mix and get an instant prediction. No prior coding or ML knowledge is needed.
+
 | | |
 | --- | --- |
 | **Goal** | Predict concrete compressive strength (MPa) from 8 mix inputs using Machine Learning |
