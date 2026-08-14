@@ -13,6 +13,21 @@ scaler = joblib.load(os.path.join(MODEL_DIR, "scaler.pkl"))
 feature_columns = joblib.load(os.path.join(MODEL_DIR, "feature_columns.pkl"))
 metrics = json.load(open(os.path.join(MODEL_DIR, "metrics.json")))
 
+# (physical_minimum, data_min_seen, data_max_seen) from the training set.
+# physical_minimum rejects things that cannot physically exist
+# (e.g. negative or zero water, age 0). data_min/max flag extrapolation:
+# the model has never seen values outside that span, so its guess is unproven.
+BOUNDS = {
+    "cement":           (0, 102.0, 540.0),
+    "slag":             (0,   0.0, 359.4),
+    "ash":              (0,   0.0, 200.1),
+    "water":            (0, 121.8, 247.0),
+    "superplasticizer": (0,   0.0,  32.2),
+    "coarse_agg":       (0, 801.0, 1145.0),
+    "fine_agg":         (0, 594.0, 992.6),
+    "age":              (1,   1.0, 365.0),
+}
+
 app = Flask(__name__)
 
 
@@ -29,14 +44,33 @@ def insights():
 @app.route("/predict", methods=["POST"])
 def predict():
     data = request.get_json(force=True)
-    try:
-        row = [float(data[c]) for c in feature_columns]
-    except (KeyError, TypeError, ValueError):
-        return jsonify({"error": "All numeric feature values are required."}), 400
+    row = []
+    warnings = []
+    for c in feature_columns:
+        if c not in data:
+            return jsonify({"error": f"Missing value for {c}."}), 400
+        try:
+            v = float(data[c])
+        except (TypeError, ValueError):
+            return jsonify({"error": f"{c} must be a number."}), 400
+
+        phys_min, dmin, dmax = BOUNDS.get(c, (None, None, None))
+        if phys_min is not None and v < phys_min:
+            return jsonify({"error": f"{c} = {v} is impossible — it must be at least {phys_min}."}), 400
+        if dmin is not None and (v < dmin or v > dmax):
+            warnings.append(
+                f"{c} = {v} is outside the range the model trained on "
+                f"({dmin:g}–{dmax:g}); this prediction is an extrapolation and may not be reliable."
+            )
+        row.append(v)
 
     X = scaler.transform(pd.DataFrame([row], columns=feature_columns))
     strength = float(model.predict(X)[0])
-    return jsonify({"strength_mpa": round(strength, 3), "grade": grade(strength)})
+    return jsonify({
+        "strength_mpa": round(strength, 3),
+        "grade": grade(strength),
+        "warnings": warnings,
+    })
 
 
 def grade(strength):

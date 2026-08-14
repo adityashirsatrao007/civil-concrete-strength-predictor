@@ -105,4 +105,9 @@ button:hover { background: #3ec99b; transform: translateY(-1px); }
 
 .result .error { color: #ff8a80; }
 
+.result .warn { list-style: none; margin: 12px 0 0; padding: 10px 12px;
+  border-left: 3px solid #ffb74d; background: rgba(255,183,77,0.12);
+  border-radius: 6px; font-size: 12.5px; color: #ffd180; text-align: left; }
+.result .warn li { margin: 2px 0; }
+
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }

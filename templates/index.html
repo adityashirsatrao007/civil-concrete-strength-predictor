@@ -16,28 +16,28 @@
     <form id="pred-form">
       <div class="grid">
         <label>Cement (kg/m&sup3;)
-          <input type="number" step="any" name="cement" value="270" required />
+          <input type="number" step="any" name="cement" min="102" max="540" value="270" required />
         </label>
         <label>Blast Furnace Slag (kg/m&sup3;)
-          <input type="number" step="any" name="slag" value="73" required />
+          <input type="number" step="any" name="slag" min="0" max="360" value="73" required />
         </label>
         <label>Fly Ash (kg/m&sup3;)
-          <input type="number" step="any" name="ash" value="54" required />
+          <input type="number" step="any" name="ash" min="0" max="200" value="54" required />
         </label>
         <label>Water (kg/m&sup3;)
-          <input type="number" step="any" name="water" value="162" required />
+          <input type="number" step="any" name="water" min="122" max="247" value="162" required />
         </label>
         <label>Superplasticizer (kg/m&sup3;)
-          <input type="number" step="any" name="superplasticizer" value="6" required />
+          <input type="number" step="any" name="superplasticizer" min="0" max="32" value="6" required />
         </label>
         <label>Coarse Aggregate (kg/m&sup3;)
-          <input type="number" step="any" name="coarse_agg" value="1050" required />
+          <input type="number" step="any" name="coarse_agg" min="801" max="1145" value="1050" required />
         </label>
         <label>Fine Aggregate (kg/m&sup3;)
-          <input type="number" step="any" name="fine_agg" value="780" required />
+          <input type="number" step="any" name="fine_agg" min="594" max="993" value="780" required />
         </label>
         <label>Age (days)
-          <input type="number" step="any" name="age" value="28" required />
+          <input type="number" step="any" name="age" min="1" max="365" value="28" required />
         </label>
       </div>
 

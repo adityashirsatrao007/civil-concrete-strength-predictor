@@ -17,10 +17,14 @@ form.addEventListener("submit", async (e) => {
     const json = await res.json();
     if (!res.ok) throw new Error(json.error || "Prediction failed");
 
-    result.innerHTML = `
+    let html = `
       <div class="value">${json.strength_mpa} MPa</div>
       <div class="grade">Predicted compressive strength &mdash; ${json.grade}</div>
     `;
+    if (json.warnings && json.warnings.length) {
+      html += `<ul class="warn">${json.warnings.map(w => `<li>${w}</li>`).join("")}</ul>`;
+    }
+    result.innerHTML = html;
   } catch (err) {
     result.innerHTML = `<div class="grade error">${err.message}</div>`;
   }
