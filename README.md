@@ -158,7 +158,7 @@ Wait for the line: **`Running on http://127.0.0.1:5000`**.
 ### Step 8 — Open it in your browser
 - Open **http://localhost:5000**.
 - If **Windows Firewall** pops up → click **Allow access** (Private networks is fine).
-- You should see the dark "Concrete Compressive Strength Predictor" form. Type `270 73 54 162 6 1050 780 28` and click **Predict Strength** → **51.7 MPa, High strength (M40+)**.
+- You should see the dark "Concrete Compressive Strength Predictor" form. Type `270 73 54 162 6 1050 780 28` and click **Predict Strength** → **51.7 MPa, High strength (mean ≈ M40+)**.
 
 ### Step 9 — Stop the server when done
 Back in the terminal, press **Ctrl + C**.
@@ -182,7 +182,7 @@ Test 1 — **the website loads.** Open http://localhost:5000 → you should see 
 Test 2 — **a prediction works.** Type these numbers and click `Predict Strength`:
 `Cement 270  ·  Slag 73  ·  Ash 54  ·  Water 162  ·  Superplasticizer 6  ·  Coarse 1050  ·  Fine 780  ·  Age 28`
 
-You MUST get: **≈ 51.7 MPa — "High strength concrete (M40+)"**
+You MUST get: **≈ 51.7 MPa — "High strength (mean ≈ M40+)"**
 
 Test 3 — **the insights page works.** Click `View model insights` → you should see five numbers (Gradient Boosting, R² 0.91, MAE 3.29, RMSE 4.75, 1030) plus two plots.
 
@@ -237,7 +237,7 @@ Walk down the 8 input boxes you can see on the screen:
 
 ### 0:17 — Live demo (3 min, click through the site)
 1. Type the numbers from the health check above.
-2. Click **Predict Strength** → **≈51.7 MPa — High strength (M40+)**.
+2. Click **Predict Strength** → **≈51.7 MPa — High strength (mean ≈ M40+)**.
 3. Click **View model insights** → show the five cards, the scatter plot, and the importance bar chart.
 
 > "The scatter plot: each dot is one test mix. Dots hugging the **red diagonal line** are predictions that matched reality. The tighter the cloud, the better the model."
@@ -689,8 +689,8 @@ The model alone lives in a `.pkl` file. To let anyone use it through a browser, 
 1. [`templates/index.html`](templates/index.html) shows 8 input boxes (one per feature).
 2. [`static/app.js`](static/app.js) reads them and sends a `POST` to `/predict`.
 3. [`app.py`](app.py) loads the **saved** model + scaler **once at start-up**, scales your inputs with the exact same statistics used in training, and calls `predict()`.
-4. It returns the predicted strength, plus a human-friendly note: *< 20 MPa → Low, 20–40 → Normal (M20–M40), ≥ 40 → High (M40+)*.
-5. The browser displays `51.667 MPa — High strength concrete (M40+)`.
+4. It returns the predicted strength, plus a human-friendly note: *< 20 MPa → Low, 20–40 → Normal strength (mean ≈ M20–M40), ≥ 40 → High strength (mean ≈ M40+)*.
+5. The browser displays `51.667 MPa — High strength (mean ≈ M40+)`.
 
 Try a mix yourself: `cement 270, slag 73, ash 54, water 162, superplasticizer 6, coarse 1050, fine 780, age 28` → **≈ 51.7 MPa**.
 
@@ -803,7 +803,7 @@ Common practice. More training data = smarter model; more test data = more relia
 **Q: What is `random_state=42`?**
 A seed. It makes the random shuffling reproducible so everyone (and every run) gets the exact same split. Change it and you'll get slightly different metrics.
 
-**Q: Why does the model sometimes predict < 2 MPa or very high values?**
+**Q: Why does the model give unreliable answers for unusual mixes?**
 An ML model extrapolates poorly outside the range of data it was trained on (strength ranged ≈ 2.3 – 82.6 MPa in the dataset). Inputs very different from anything seen → unreliable answers. Another reason not to use it outside textbook ranges.
 
 **Q: Ridge got R² 0.63 yet Gradient Boosting 0.91 — why the huge gap?**
@@ -887,7 +887,7 @@ Being honest makes any demo *stronger*, not weaker. Memorise these points — a 
 
 1. **Change the split** to `test_size=0.3` in `train_model.py:35` — watch the metrics change.
 2. **Add a 4th model** — e.g. `SVR()` (Support Vector Regression) from `sklearn.svm`. Does it beat Gradient Boosting here?
-3. **Remove salt-free scaling** — comment out the scaler lines and retrain. Does Gradient Boosting still do well? (Trees are scale-robust; Ridge will suffer.)
+3. **Remove the scaling step** — comment out the scaler lines and retrain. Does Gradient Boosting still do well? (Trees are scale-robust; Ridge will suffer.)
 4. **Drop the `ash` column** (importance ≈ 0.01). See how little R² changes.
 5. **Plot the data first (EDA):** before training, try `df.plot.scatter(x="cement", y="strength")` — you'll *see* the nonlinearity with your own eyes.
 6. **See the guardrails work:** the app rejects impossible inputs (`water=0`, `age=0`) with a clear error, and flags extrapolation (e.g. `age=9999`) with a warning — proof that the model only "knows" what it trained on, from [Section 12](#12-limitations-when-to-not-trust-the-model).
