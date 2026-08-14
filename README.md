@@ -59,6 +59,7 @@ Using 1,030 real lab-tested concrete mixes, we train a model to predict a concre
   - [7.3 Our actual results table](#73-our-actual-results)
   - [7.4 Reading the scatter plot](#74-reading-the-predicted-vs-actual-scatter-plot)
   - [7.5 Feature importance — what matters most](#75-feature-importance-what-drives-concrete-strength)
+  - [7.6 The math, written out](#76-the-math-written-out)
 - [8. The web app: taking the model online (Flask)](#8-the-web-app-flask)
   - [8.1 How a web request becomes a prediction](#81-how-a-web-request-becomes-a-prediction)
   - [8.2 Run it on YOUR laptop](#82-run-it-on-your-laptop)
@@ -681,6 +682,76 @@ The (Gradient Boosting) model can even rank its own inputs by how much each cont
 ![Feature importances](static/importance.png)
 
 **How to read it for a demo:** the model independently "discovered" civil-engineering theory — **curing age and cement content dominate strength**, water is the third biggest factor (water-cement ratio!), and the aggregates matter least. That is a beautiful talking point: the ML model reached the same conclusions textbooks teach.
+
+## 7.6 The math, written out (for the curious)
+
+You don't need any of this to *use* the project — but if a teacher or batchmate asks "but what is it actually calculating?", here are the real formulas.
+
+**1. Z-score scaling** (`StandardScaler`, [Section 6.4](#64-step-4-scale-the-numbers-standardscaler))
+
+```
+z = (x - mu) / sigma
+```
+
+`mu` = the training-set mean of that column, `sigma` = its standard deviation. After this, every input column has mean 0 and std 1, so no column bullies the others.
+
+**2. R² (coefficient of determination)**
+
+```
+R2 = 1 - SS_res / SS_tot
+SS_res = sum( (y_i - yhat_i)^2 )     # sum of squared errors
+SS_tot = sum( (y_i - ybar)^2 )       # total variation in the data
+```
+
+R² = 1 → perfect; R² = 0 → the model is just guessing the average. Ours is 0.91.
+
+**3. MAE (mean absolute error)**
+
+```
+MAE = (1/n) * sum( |y_i - yhat_i| )
+```
+
+Average size of the mistake, in MPa. Ours ≈ 3.29 MPa.
+
+**4. RMSE (root mean squared error)**
+
+```
+RMSE = sqrt( (1/n) * sum( (y_i - yhat_i)^2 ) )
+```
+
+Like MAE but punishes big errors more. Ours ≈ 4.75 MPa.
+
+**5. Water–cement ratio (Abrams' law)** — the civil-engineering physics
+
+```
+w/c = water / cement
+```
+
+Higher w/c → weaker concrete. We never feed this ratio to the model; it has `water` and `cement` as separate columns, so it *rediscovers* Abrams' law on its own (see the importance chart — water is the 3rd-most important input).
+
+**6. How Gradient Boosting actually produces a number (the real "backend")**
+
+This is the part people assume is magic — it isn't. The model is **300 small decision trees added together**. No single equation exists; the "formula" is the sum of all those trees.
+
+- It starts from a **base guess = the average strength = 35.86 MPa**.
+- Each tree is a flowchart of yes/no questions on the *scaled* inputs. Here is the **real first tree from our trained model**:
+  - Root question: *"is scaled age > −0.391?"* → yes → right, no → left.
+  - Right branch: *"is scaled cement > 0.261?"* → leaf value ≈ **−0.78 MPa**.
+  - Left branch: *"is scaled cement > 0.662?"* → leaf value ≈ **−17.62 MPa**.
+- The final prediction is:
+
+```
+final = base + learning_rate * (leaf_0 + leaf_1 + ... + leaf_299)
+      = 35.86 + 0.1 * (sum of the 300 leaf values your mix lands on)
+```
+
+`learning_rate = 0.1`, so each tree only nudges the answer a little — 300 small corrections beat one big guess.
+
+> Important detail: the tree thresholds above are on **standardized (z-score) numbers**, not raw kg/days — that's why you see a negative "age" threshold. The leaf values, however, are in **MPa**.
+
+You can inspect the real thing: `web/model.json` stores all 300 trees (their split features, thresholds, and leaf values). The browser demo runs exactly these trees in JavaScript — open the live demo, open your browser's developer console, and type `window.__MODEL__` to see them.
+
+Tracing all 300 trees by hand would take hours (that's why we use a computer) — but seeing the *first* one proves the model is just arithmetic and flowcharts, not magic.
 
 [Back to top ^](#table-of-contents)
 
