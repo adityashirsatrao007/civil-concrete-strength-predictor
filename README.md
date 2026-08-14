@@ -750,8 +750,7 @@ civil-concrete-strength-predictor/
 ├── train_model.py            # The whole ML pipeline: load → split → scale → train → save
 ├── export_web_model.py       # Exports the trained model to web/model.json (browser demo)
 ├── share_live.sh             # Start app + instant public URL (Cloudflare quick tunnel)
-├── requirements.txt          # Python libraries needed (Flask version)
-├── requirements_streamlit.txt# Libraries needed for the Streamlit cloud version
+├── requirements.txt          # All Python libraries (Flask + Streamlit + ML) — used by every deploy option
 ├── README.md                 # You are here (yes, this is a course)
 │
 ├── data/
@@ -916,6 +915,12 @@ For teaching, feel free to fork this README into your own notes — that's what 
 
 "Putting it online" is the last step of the ML pipeline. **Option A is already deployed for this project** — the rest are how to host your own copy, anywhere.
 
+> **Quick links**
+> - 🟢 **Live demo (permanent, no install):** https://adityashirsatrao007.github.io/concrete-strength-predictor-demo/
+> - 🟡 **Your Streamlit URL** (after Option C): `https://<your-github-username>-civil-concrete-strength-predictor.streamlit.app`
+> - 🔵 **Instant link from your laptop** (Option B): a random `*.trycloudflare.com` URL, alive only while your PC runs it
+> - ⚪ **Hugging Face Spaces** (Option D): needs HF PRO — `https://huggingface.co/spaces/<you>/civil-concrete-strength-predictor`
+
 | Option | Effort | Stays online | Best for |
 |---|---|---|---|
 | **A. GitHub Pages (in-browser model)** | ✅ Already deployed | Yes, forever | Give the class a link right now |
@@ -972,7 +977,7 @@ This gives you a **long-lived public URL** hosted for free. Everything needed is
 4. Click **Deploy**. After ~2 minutes you get a permanent URL like `https://<yourname>-civil-concrete-strength-predictor.streamlit.app`.
 
 Notes:
-- `streamlit_app.py` and `requirements_streamlit.txt` are already written and tested in this repo — no extra setup.
+- `streamlit_app.py` is already written and tested, and `requirements.txt` already includes `streamlit` — so the 3-click deploy just works, no extra setup.
 - Streamlit's free tier works for teaching demos (apps sleep after inactivity and wake up on the next visit).
 - Deploy the **Streamlit** version (Option C) OR the **Flask** one (Option B) — they both use the same `model/` files.
 

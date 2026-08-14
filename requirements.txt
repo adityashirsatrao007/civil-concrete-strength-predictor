@@ -3,6 +3,6 @@ pandas
 scikit-learn
 flask
 joblib
-requests
-xlrd
 matplotlib
+streamlit
+xlrd<2.0   # only for the optional "recreate concrete.csv from the .xls" snippet in the README
