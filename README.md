@@ -299,6 +299,23 @@ Don't worry about memorising any of the code. Read it to follow the steps — th
 
 To actually run it (optional — the [live demo](#15-deploy-it-online-share-your-demo-with-anyone) works without this): Python 3.9+, a browser, and the libraries listed in [`requirements.txt`](requirements.txt). Setup steps are in [Section 8.2](#82-run-it-on-your-laptop).
 
+### The computing words you'll meet here (explained plainly)
+
+You don't need to be a programmer — but the project uses a few everyday computing terms. Here's what each one means in plain language:
+
+| Word | What it actually is |
+|---|---|
+| **Terminal / Command Prompt** | A text box where you type instructions for the computer instead of clicking icons. Windows calls it *Command Prompt* or *PowerShell*; Mac/Linux call it *Terminal*. We use it to "run" our programs. |
+| **Python file (`.py`)** | A plain text file containing step-by-step instructions (a small program). "Running" it just means "do these steps, in order." |
+| **pip** | Python's installer. The command `pip install <name>` downloads and sets up a library for you. |
+| **Library / package** | A ready-made toolbox of code written by someone else (e.g. scikit-learn does the ML maths for us). We install them with pip. |
+| **Virtual environment (`.venv`)** | A private folder of libraries for *this* project, so its packages don't clash with other Python work on your PC. Optional, but recommended. |
+| **localhost / 127.0.0.1** | A nickname meaning "this computer." The app runs a tiny server on your own machine; you then open it in your browser. |
+| **Port (e.g. 5000)** | The "door number" the server listens on. `http://localhost:5000` = "the app on my computer, at door 5000." |
+| **GitHub** | A website that stores code projects (like Google Drive for programmers). "Download ZIP" just grabs a copy of all the files. |
+| **JSON** | A simple text format for passing data around — the app sends your inputs as JSON and gets the answer back as JSON. |
+| **API / endpoint (`/predict`)** | A specific URL the app exposes that accepts inputs and returns a prediction. The website uses it behind the scenes; you never type it by hand. |
+
 [Back to top ^](#table-of-contents)
 
 ---
@@ -733,6 +750,8 @@ python3 app.py
 ```
 
 Then open **http://localhost:5000** in your browser. Type a mix, click **Predict Strength**.
+
+> `localhost` just means the app is running on **your own computer** — nothing is sent to the internet at this stage. You only go online if you follow Section 15.
 
 > If port 5000 is busy on your machine, change the last line of `app.py` from `port=5000` to a free port (e.g. `port=5001`).
 
